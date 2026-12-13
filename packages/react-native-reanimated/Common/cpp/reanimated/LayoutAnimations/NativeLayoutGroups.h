@@ -78,7 +78,7 @@ class NativeLayoutGroups final : public native_animation::NativeAnimationClient 
   /// group keeps them. An exiting group keeps none.
   std::vector<native_animation::TrackKey> endedMembers(facebook::react::Tag tag);
   /// False when the host cannot play a track of the group of `view` on that view any more
-  /// (`NativeAnimationHost::canRealize`).
+  /// (`NativeAnimationHost::unsupportedTargetCause`).
   bool canContinueOn(const facebook::react::ShadowView &view);
   /// The layout animation that a frame change of the view starts while its group plays. Null when the view
   /// has no group, or when its group plays an entering or exiting animation: a frame change of the view does
