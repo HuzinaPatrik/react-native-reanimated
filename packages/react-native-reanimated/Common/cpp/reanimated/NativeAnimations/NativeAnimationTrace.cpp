@@ -228,6 +228,7 @@ double TraceRecorder::now() {
 }
 
 void TraceRecorder::record(TraceEvent event) {
+  std::lock_guard lock(mutex_);
   event.sequence = ++sequence_;
   event.monotonicTimeMs = now();
   if (events_.size() == Capacity) {
@@ -237,6 +238,7 @@ void TraceRecorder::record(TraceEvent event) {
 }
 
 std::vector<TraceEvent> TraceRecorder::take() {
+  std::lock_guard lock(mutex_);
   std::vector<TraceEvent> events(events_.begin(), events_.end());
   events_.clear();
   return events;
